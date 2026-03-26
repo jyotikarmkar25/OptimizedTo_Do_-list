@@ -120,6 +120,10 @@ class TodoState {
         this.save();
         this.applyFilter();
         
+        // Update UI after state change
+        renderTasks();
+        updateProgress();
+        
         return task;
     }
 
@@ -301,6 +305,15 @@ function renderTaskCard(task) {
     const checkbox = card.querySelector('input[type="checkbox"]');
     checkbox.addEventListener('change', () => {
         state.toggleComplete(task.id);
+        renderTasks();
+        updateProgress();
+    });
+
+    const completeBtn = card.querySelector('.btn-complete');
+    completeBtn.addEventListener('click', () => {
+        state.toggleComplete(task.id);
+        renderTasks();
+        updateProgress();
     });
 
     const deleteBtn = card.querySelector('.btn-delete');
@@ -309,6 +322,8 @@ function renderTaskCard(task) {
         card.classList.add('deleting');
         setTimeout(() => {
             state.deleteTask(task.id);
+            renderTasks();
+            updateProgress();
         }, CONFIG.ANIMATION_DURATION);
     });
 
